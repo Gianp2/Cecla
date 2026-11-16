@@ -1,0 +1,6 @@
+{
+  "name": "CECLA N.º 111 — Las Parejas, Santa Fe",
+  "description": "Sitio web institucional del Centro de Capacitación Laboral N.º 111 (CECLA 111) de Las Parejas, Santa Fe, Argentina. Información institucional, historia, cursos de formación profesional, galería y contacto.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
