@@ -1,70 +1,133 @@
+import { AUTHORITIES_DATA } from '../data/authorities';
 import { CONTACT_DATA } from '../data/contact';
 import { INSTITUTION_DATA } from '../data/institution';
 import { Reveal, StaggerGroup, StaggerItem } from './MotionConfigWrapper';
+import { PageContainer } from './PageContainer';
 import { SafeImage } from './SafeImage';
 
+export function AuthoritiesBlock() {
+  const confirmedMembers = AUTHORITIES_DATA.confirmedMembers.filter(
+    (member) => member.confirmed
+  );
+
+  if (confirmedMembers.length === 0) {
+    return null;
+  }
+
+  return (
+    <Reveal delay={0.06} className="mt-10 border-t border-slate-200/80 pt-8">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-12">
+        <div className="lg:col-span-4">
+          <h3 className="font-display text-lg font-semibold text-slate-900">
+            {AUTHORITIES_DATA.sectionTitle}
+          </h3>
+        </div>
+
+        <div className="lg:col-span-8">
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {confirmedMembers.map((member) => (
+              <li
+                key={member.id}
+                className="flex items-center gap-3.5 rounded-xl border border-slate-200/80 bg-slate-50/50 p-4"
+              >
+                {member.photo && (
+                  <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full bg-slate-200">
+                    <SafeImage
+                      src={member.photo}
+                      alt={member.photoAlt || member.name}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                )}
+                <div className="min-w-0">
+                  <p className="font-display text-sm font-semibold text-slate-900 truncate">
+                    {member.name}
+                  </p>
+                  <p className="text-xs font-medium text-[#1D5FA6]">
+                    {member.role}
+                  </p>
+                  {member.area && (
+                    <p className="mt-0.5 text-xs text-slate-500">
+                      {member.area}
+                    </p>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </Reveal>
+  );
+}
+
 export function AboutSection() {
-  const { about, dependency, fullName } = INSTITUTION_DATA;
+  const {
+    about,
+    cue,
+    dependency,
+    locality,
+    province,
+    referenceModality,
+    targetAudience,
+  } = INSTITUTION_DATA;
+
+  const institutionalFacts = [
+    {
+      label: 'Identificación oficial',
+      value: `CUE ${cue}`,
+      detail: dependency,
+    },
+    {
+      label: 'Modalidad',
+      value: referenceModality,
+      detail: 'Institución educativa pública',
+    },
+    {
+      label: 'Destinatarios',
+      value: targetAudience,
+      detail: `${locality}, ${province}`,
+    },
+    {
+      label: 'Atención e información',
+      value: CONTACT_DATA.phoneDisplay,
+      detail: CONTACT_DATA.address,
+      href: CONTACT_DATA.phoneHref,
+    },
+  ];
 
   return (
     <section
       id="institucion"
-      className="bg-white py-12 sm:py-16 lg:py-20 border-b border-slate-200/70"
+      aria-labelledby="institucion-heading"
+      className="bg-white py-[var(--section-py)] border-b border-slate-200/70"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
-          {/* Editorial Prose + Institutional Facts */}
+      <PageContainer>
+        {/* Balanced 2-Column Editorial Split */}
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
           <Reveal className="lg:col-span-6">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1D5FA6]">
               {about.kicker}
             </p>
-            <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+            <h2
+              id="institucion-heading"
+              className="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900"
+            >
               {about.title}
             </h2>
 
-            <p className="mt-4 max-w-prose text-sm sm:text-base leading-relaxed text-slate-700">
-              {about.lead}
-            </p>
-
-            <div className="mt-3 max-w-prose space-y-3 text-sm leading-relaxed text-slate-600">
+            <div className="mt-4 max-w-prose space-y-3.5 text-sm sm:text-base leading-relaxed text-slate-600">
               {about.paragraphs.map((paragraph, index) => (
-                <p key={index}>{paragraph}</p>
+                <p
+                  key={index}
+                  className={index === 0 ? 'text-slate-800 font-medium' : ''}
+                >
+                  {paragraph}
+                </p>
               ))}
             </div>
-
-            {/* Institutional Metadata Moved from Hero into Clean Hairline Definition List */}
-            <dl className="mt-7 divide-y divide-slate-200/80 border-y border-slate-200/80 text-xs sm:text-sm">
-              <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 py-2.5">
-                <dt className="font-medium text-slate-500">Institución</dt>
-                <dd className="font-medium text-slate-900 sm:text-right">
-                  {fullName}
-                </dd>
-              </div>
-              <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 py-2.5">
-                <dt className="font-medium text-slate-500">Dependencia</dt>
-                <dd className="text-slate-800 sm:text-right">{dependency}</dd>
-              </div>
-              <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 py-2.5">
-                <dt className="font-medium text-slate-500">Sede</dt>
-                <dd className="text-slate-800 sm:text-right">
-                  {CONTACT_DATA.address}, {INSTITUTION_DATA.locality}
-                </dd>
-              </div>
-              <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 py-2.5">
-                <dt className="font-medium text-slate-500">Teléfono</dt>
-                <dd className="sm:text-right">
-                  <a
-                    href={CONTACT_DATA.phoneHref}
-                    className="font-medium text-[#0B2559] hover:underline tabular-nums"
-                  >
-                    {CONTACT_DATA.phoneDisplay}
-                  </a>
-                </dd>
-              </div>
-            </dl>
           </Reveal>
 
-          {/* Documentary Visual Column */}
           <Reveal delay={0.08} className="lg:col-span-6">
             <figure className="overflow-hidden rounded-xl border border-slate-200/80 bg-slate-50">
               <div className="aspect-[4/3] w-full overflow-hidden">
@@ -81,8 +144,36 @@ export function AboutSection() {
           </Reveal>
         </div>
 
-        {/* Clean 3-Column Editorial Pillars (No Heavy Boxes) */}
-        <StaggerGroup className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3 border-t border-slate-200/80 pt-7">
+        {/* Organized 4-Column Institutional Key Facts Strip */}
+        <Reveal delay={0.05}>
+          <dl className="mt-10 grid grid-cols-1 gap-6 border-y border-slate-200/80 py-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+            {institutionalFacts.map((fact) => (
+              <div key={fact.label} className="space-y-1">
+                <dt className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#1D5FA6]">
+                  {fact.label}
+                </dt>
+                <dd className="font-display text-base font-semibold text-slate-900 tabular-nums">
+                  {fact.href ? (
+                    <a
+                      href={fact.href}
+                      className="text-[#0B2559] transition-colors hover:text-[#1D5FA6] hover:underline"
+                    >
+                      {fact.value}
+                    </a>
+                  ) : (
+                    fact.value
+                  )}
+                </dd>
+                <dd className="text-xs leading-relaxed text-slate-500">
+                  {fact.detail}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
+
+        {/* Clean 3-Column Institutional Pillars */}
+        <StaggerGroup className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
           {about.pillars.map((pillar) => (
             <StaggerItem key={pillar.index}>
               <div className="flex items-baseline gap-2">
@@ -99,7 +190,10 @@ export function AboutSection() {
             </StaggerItem>
           ))}
         </StaggerGroup>
-      </div>
+
+        {/* Authorities & Teaching Staff (renders automatically once confirmedMembers is populated) */}
+        <AuthoritiesBlock />
+      </PageContainer>
     </section>
   );
 }

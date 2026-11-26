@@ -3,27 +3,28 @@ import type { HistoryData } from '../types/institution';
 /**
  * Archivo editable de historia institucional de CECLA N.º 111.
  *
- * IMPORTANTE — VALIDACIÓN INSTITUCIONAL PENDIENTE:
- * Todos los hitos históricos y fechas de esta línea de tiempo (2002, 2005,
+ * IMPORTANTE — VERIFICACIÓN DE FUENTES:
+ * Todos los acontecimientos y fechas de esta línea de tiempo (2002, 2005,
  * 2010, 2012 y 2026) se mantienen editables en este archivo y marcados con
- * `pendingValidation: true` como pendientes de validación institucional
- * antes de su publicación definitiva.
+ * `pendingValidation: true` para verificar sus fuentes antes de la
+ * publicación definitiva.
  */
 export const HISTORY_DATA: HistoryData = {
   kicker: 'Trayectoria institucional',
   title: 'Nuestra historia',
+  subtitle: 'Más de dos décadas formando oportunidades.',
   paragraphs: [
-    'El Centro de Capacitación Laboral N.º 111, ubicado en Las Parejas, Santa Fe, forma parte de la educación para el trabajo de nuestra comunidad.',
-    'A lo largo de su trayectoria, la institución ha brindado oportunidades de formación en distintos oficios y especialidades, acompañando a jóvenes y adultos en el desarrollo de conocimientos y habilidades para el mundo laboral.',
-    'Con una propuesta educativa orientada al aprendizaje práctico, el CECLA N.º 111 continúa promoviendo la capacitación, el crecimiento personal y la formación profesional, contribuyendo al desarrollo de Las Parejas y la región.',
+    'El CECLA N.º 111 nació en 2002 como una iniciativa impulsada por instituciones y vecinos de Las Parejas, con el propósito de acercar la capacitación laboral a quienes buscaban aprender un oficio.',
+    'En 2005 obtuvo reconocimiento provincial y, con el paso de los años, amplió su propuesta formativa y su alcance regional.',
+    'La habilitación de su nuevo edificio en 2010 marcó un paso importante en su desarrollo. Desde entonces, la institución continuó fortaleciendo su vínculo con la comunidad, acompañando a generaciones de estudiantes en su formación profesional.',
   ],
   milestones: [
     {
       id: 'comienzos-2002',
       year: '2002',
-      title: 'Los comienzos',
+      title: 'Nuestros comienzos',
       description:
-        'Nace la iniciativa de crear un centro de capacitación laboral para brindar oportunidades de formación en oficios a la comunidad.',
+        'Nace el CECLA como una iniciativa de formación laboral impulsada por instituciones y vecinos de Las Parejas.',
       pendingValidation: true,
     },
     {
@@ -31,7 +32,7 @@ export const HISTORY_DATA: HistoryData = {
       year: '2005',
       title: 'Reconocimiento oficial',
       description:
-        'La institución obtiene el reconocimiento del Ministerio de Educación de Santa Fe.',
+        'El Ministerio de Educación de Santa Fe reconoce institucionalmente el proyecto.',
       pendingValidation: true,
     },
     {
@@ -39,23 +40,23 @@ export const HISTORY_DATA: HistoryData = {
       year: '2010',
       title: 'Una nueva etapa',
       description:
-        'Se habilita el edificio compartido con la Escuela Especial N.º 2078, fortaleciendo sus espacios de formación.',
+        'Se habilita el edificio compartido con la Escuela Especial N.º 2078, fortaleciendo los espacios de formación.',
       pendingValidation: true,
     },
     {
       id: 'crecimiento-2012',
       year: '2012',
-      title: 'Crecimiento institucional',
+      title: 'Crecimiento regional',
       description:
-        'El CECLA supera los 500 estudiantes matriculados y alcanza los 250 egresados durante el año.',
+        'La institución registra más de 500 estudiantes matriculados y aproximadamente 250 egresados durante el año.',
       pendingValidation: true,
     },
     {
-      id: 'expansion-regional-2026',
+      id: 'nuevas-oportunidades-2026',
       year: '2026',
-      title: 'Expansión regional',
+      title: 'Nuevas oportunidades',
       description:
-        'Se impulsa un convenio con la Escuela Técnica N.º 278 de Las Rosas para ampliar las oportunidades de capacitación.',
+        'Se impulsa un convenio con la Escuela Técnica N.º 278 de Las Rosas para ampliar las oportunidades de capacitación regional.',
       pendingValidation: true,
     },
   ],

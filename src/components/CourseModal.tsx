@@ -1,28 +1,28 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
-  ArrowDown,
+  Award,
+  Building2,
   Calendar,
-  CheckCircle2,
   Clock,
   FileText,
   Info,
+  Mail,
+  MapPin,
+  Users,
   X,
 } from 'lucide-react';
-import type { CourseItem, EnrollmentStatus } from '../types/institution';
+import { buildWhatsAppCourseUrl } from '../data/contact';
+import { INSTITUTION_DATA } from '../data/institution';
+import type { CourseItem } from '../types/institution';
 import { SafeImage } from './SafeImage';
+import { WhatsAppIcon } from './SocialIcons';
 
 interface CourseModalProps {
   course: CourseItem | null;
   onClose: () => void;
   onInquireCourse: (courseName: string) => void;
 }
-
-const STATUS_LABELS: Record<EnrollmentStatus, string> = {
-  confirmado_abierto: 'Inscripción abierta (confirmada)',
-  confirmado_cerrado: 'Inscripción cerrada actualmente',
-  a_confirmar: 'Vigencia e inscripción a confirmar por la institución',
-};
 
 export function CourseModal({
   course,
@@ -74,7 +74,7 @@ export function CourseModal({
             className="relative z-10 flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
           >
             {/* Header Image */}
-            <div className="relative aspect-[16/9] max-h-56 w-full shrink-0 overflow-hidden bg-slate-100">
+            <div className="relative aspect-[16/9] max-h-52 w-full shrink-0 overflow-hidden bg-slate-100">
               <SafeImage
                 src={course.image}
                 alt={course.imageAlt}
@@ -91,7 +91,7 @@ export function CourseModal({
             </div>
 
             {/* Scrollable Body */}
-            <div className="flex-1 overflow-y-auto p-6 sm:p-8">
+            <div className="flex-1 overflow-y-auto p-5 sm:p-7">
               <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#1D5FA6]">
                 <span>{course.category}</span>
                 <span className="text-slate-300" aria-hidden="true">
@@ -107,104 +107,159 @@ export function CourseModal({
                 {course.name}
               </h3>
 
-              <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-600">
+              <p className="mt-3.5 text-sm sm:text-base leading-relaxed text-slate-600">
                 {course.fullDescription}
               </p>
 
-              {/* Structured Details Table */}
+              {/* Complete Institutional Course Details */}
               <dl className="mt-6 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-slate-50/70">
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 px-4 py-3.5 text-sm">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 px-4 py-3 text-sm">
                   <dt className="flex items-center gap-2 font-medium text-slate-700">
-                    <CheckCircle2
+                    <MapPin
                       className="h-4 w-4 text-[#1D5FA6] shrink-0"
                       aria-hidden="true"
                     />
-                    <span>Estado de inscripción</span>
+                    <span>Modalidad</span>
                   </dt>
                   <dd className="text-slate-900 font-medium sm:text-right">
-                    {STATUS_LABELS[course.enrollmentStatus]}
+                    {course.modality}
                   </dd>
                 </div>
 
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 px-4 py-3.5 text-sm">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 px-4 py-3 text-sm">
                   <dt className="flex items-center gap-2 font-medium text-slate-700">
-                    <Clock
+                    <Users
                       className="h-4 w-4 text-[#1D5FA6] shrink-0"
                       aria-hidden="true"
                     />
-                    <span>Duración estimada</span>
+                    <span>Destinatarios</span>
                   </dt>
-                  <dd className="text-slate-600 sm:text-right">
-                    {course.duration || 'A confirmar según ciclo lectivo'}
+                  <dd className="text-slate-900 font-medium sm:text-right">
+                    {INSTITUTION_DATA.targetAudience}
                   </dd>
                 </div>
 
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 px-4 py-3.5 text-sm">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 px-4 py-3 text-sm">
                   <dt className="flex items-center gap-2 font-medium text-slate-700">
-                    <Calendar
+                    <Building2
                       className="h-4 w-4 text-[#1D5FA6] shrink-0"
                       aria-hidden="true"
                     />
-                    <span>Días y horarios</span>
+                    <span>Institución y sede</span>
                   </dt>
-                  <dd className="text-slate-600 sm:text-right">
-                    {course.schedule || 'A confirmar con secretaría'}
+                  <dd className="text-slate-700 sm:text-right">
+                    {INSTITUTION_DATA.shortName} · {INSTITUTION_DATA.locality},{' '}
+                    {INSTITUTION_DATA.province}
                   </dd>
                 </div>
 
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 px-4 py-3.5 text-sm">
-                  <dt className="flex items-center gap-2 font-medium text-slate-700">
-                    <FileText
-                      className="h-4 w-4 text-[#1D5FA6] shrink-0"
-                      aria-hidden="true"
-                    />
-                    <span>Requisitos de ingreso</span>
-                  </dt>
-                  <dd className="text-slate-600 sm:text-right">
-                    {course.requirements ||
-                      'A confirmar por la institución (generalmente mayor de 18 años)'}
-                  </dd>
-                </div>
+                {course.duration && (
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 px-4 py-3 text-sm">
+                    <dt className="flex items-center gap-2 font-medium text-slate-700">
+                      <Clock
+                        className="h-4 w-4 text-[#1D5FA6] shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span>Duración</span>
+                    </dt>
+                    <dd className="text-slate-700 sm:text-right">
+                      {course.duration}
+                    </dd>
+                  </div>
+                )}
+
+                {course.schedule && (
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 px-4 py-3 text-sm">
+                    <dt className="flex items-center gap-2 font-medium text-slate-700">
+                      <Calendar
+                        className="h-4 w-4 text-[#1D5FA6] shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span>Días y horarios</span>
+                    </dt>
+                    <dd className="text-slate-700 sm:text-right">
+                      {course.schedule}
+                    </dd>
+                  </div>
+                )}
+
+                {course.requirements && (
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 px-4 py-3 text-sm">
+                    <dt className="flex items-center gap-2 font-medium text-slate-700">
+                      <FileText
+                        className="h-4 w-4 text-[#1D5FA6] shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span>Requisitos</span>
+                    </dt>
+                    <dd className="text-slate-700 sm:text-right">
+                      {course.requirements}
+                    </dd>
+                  </div>
+                )}
+
+                {course.certificationNote && (
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 px-4 py-3 text-sm">
+                    <dt className="flex items-center gap-2 font-medium text-slate-700">
+                      <Award
+                        className="h-4 w-4 text-[#1D5FA6] shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span>Certificación</span>
+                    </dt>
+                    <dd className="text-slate-700 sm:text-right">
+                      {course.certificationNote}
+                    </dd>
+                  </div>
+                )}
               </dl>
 
-              {course.isHistoricalReference && (
-                <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs leading-relaxed text-slate-600">
-                  <Info
-                    className="h-4 w-4 text-[#1D5FA6] shrink-0 mt-0.5"
-                    aria-hidden="true"
-                  />
-                  <span>
-                    Esta capacitación integra la oferta de referencia registrada
-                    para la institución en la provincia de Santa Fe. Confirmá su
-                    dictado actual y fechas vigentes directamente con CECLA
-                    N.º 111.
-                  </span>
-                </div>
-              )}
+              <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs leading-relaxed text-slate-600">
+                <Info
+                  className="h-4 w-4 text-[#1D5FA6] shrink-0 mt-0.5"
+                  aria-hidden="true"
+                />
+                <span>
+                  Escribinos por WhatsApp para consultar cupos, fechas de inicio,
+                  horarios vigentes y documentación de inscripción.
+                </span>
+              </div>
             </div>
 
             {/* Footer Actions */}
-            <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3 border-t border-slate-200 bg-white px-6 py-4">
+            <div className="flex flex-wrap items-center justify-center sm:justify-between gap-2.5 border-t border-slate-200 bg-white px-5 py-4 sm:px-6">
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
+                className="inline-flex h-10 items-center justify-center rounded-lg border border-slate-200 px-4 text-xs sm:text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 whitespace-nowrap"
               >
                 Cerrar
               </button>
 
-              <button
-                type="button"
-                onClick={() => {
-                  const name = course.name;
-                  onClose();
-                  onInquireCourse(name);
-                }}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#0B2559] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#163B82]"
-              >
-                <span>Consultar por este curso</span>
-                <ArrowDown className="h-4 w-4 shrink-0" aria-hidden="true" />
-              </button>
+              <div className="flex flex-wrap items-center justify-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const name = course.name;
+                    onClose();
+                    onInquireCourse(name);
+                  }}
+                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 text-xs sm:text-sm font-semibold text-[#0B2559] transition-colors hover:border-[#0B2559] hover:bg-slate-50 whitespace-nowrap"
+                >
+                  <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>Ir a contacto</span>
+                </button>
+
+                <a
+                  href={buildWhatsAppCourseUrl(course.name)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#12733B] px-4 text-xs sm:text-sm font-semibold text-white transition-colors hover:bg-[#0D5B2E] whitespace-nowrap"
+                >
+                  <WhatsAppIcon className="h-4 w-4 shrink-0" />
+                  <span>Inscribirse por WhatsApp</span>
+                </a>
+              </div>
             </div>
           </motion.div>
         </div>

@@ -3,12 +3,13 @@ import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
 import { CoursesSection } from './components/CoursesSection';
 import { EnrollmentBanner } from './components/EnrollmentBanner';
+import { FloatingWhatsAppButton } from './components/FloatingWhatsAppButton';
 import { Footer } from './components/Footer';
-import { GallerySection } from './components/GallerySection';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { HistorySection } from './components/HistorySection';
 import { MotionProvider } from './components/MotionConfigWrapper';
+import { scrollToSection } from './utils/navigation';
 
 interface PrefillRequest {
   subject: string;
@@ -27,10 +28,9 @@ export default function App() {
       message,
       nonce: Date.now(),
     });
-    const contactEl = document.querySelector('#contacto');
-    if (contactEl) {
-      contactEl.scrollIntoView({ behavior: 'smooth' });
-    }
+    window.requestAnimationFrame(() => {
+      scrollToSection('#contacto');
+    });
   };
 
   const handleInquireCourse = (courseName: string) => {
@@ -64,12 +64,12 @@ export default function App() {
           <AboutSection />
           <HistorySection />
           <CoursesSection onInquireCourse={handleInquireCourse} />
-          <GallerySection />
           <EnrollmentBanner onConsultEnrollment={handleConsultEnrollment} />
           <ContactSection prefillRequest={prefillRequest} />
         </main>
 
         <Footer />
+        <FloatingWhatsAppButton />
       </div>
     </MotionProvider>
   );

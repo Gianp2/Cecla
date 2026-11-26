@@ -3,6 +3,7 @@ import { motion, useInView, useReducedMotion } from 'motion/react';
 import { HISTORY_DATA } from '../data/history';
 import type { HistoryMilestone } from '../types/institution';
 import { INSTITUTIONAL_EASE, Reveal } from './MotionConfigWrapper';
+import { PageContainer } from './PageContainer';
 
 const DESKTOP_COL_STARTS = [
   'col-start-1',
@@ -268,9 +269,9 @@ export function HistorySection() {
     <section
       id="historia"
       aria-labelledby="historia-heading"
-      className="overflow-x-clip border-b border-slate-200/70 bg-slate-50/70 py-14 sm:py-16 lg:py-20"
+      className="overflow-x-clip border-b border-slate-200/70 bg-slate-50/70 py-[var(--section-py)]"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <PageContainer>
         {/* Editorial Intro */}
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-12">
           <Reveal className="lg:col-span-4">
@@ -283,6 +284,9 @@ export function HistorySection() {
             >
               {HISTORY_DATA.title}
             </h2>
+            <p className="mt-2 text-sm sm:text-base font-medium text-[#1D5FA6]">
+              {HISTORY_DATA.subtitle}
+            </p>
           </Reveal>
 
           <Reveal delay={0.06} className="lg:col-span-8">
@@ -500,7 +504,7 @@ export function HistorySection() {
             </ol>
           </div>
         </div>
-      </div>
+      </PageContainer>
     </section>
   );
 }

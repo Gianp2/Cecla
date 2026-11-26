@@ -1,17 +1,14 @@
 export type CourseCategory =
-  | 'Metalmecánica e Industria'
-  | 'Construcción e Instalaciones'
-  | 'Gastronomía y Servicios'
-  | 'Administración y Tecnología'
-  | 'Estética y Bienestar'
-  | 'Oficios y Cuidados';
+  | 'Metalmecánica e industria'
+  | 'Construcción e instalaciones'
+  | 'Gastronomía'
+  | 'Informática y administración'
+  | 'Diseño, estética y oficios creativos'
+  | 'Servicios';
+
+export type CourseStatus = 'vigente_confirmado' | 'historico_pendiente';
 
 export type CourseModality = 'Presencial' | 'Semipresencial' | 'A confirmar';
-
-export type EnrollmentStatus =
-  | 'confirmado_abierto'
-  | 'confirmado_cerrado'
-  | 'a_confirmar';
 
 export interface CourseItem {
   id: string;
@@ -20,20 +17,27 @@ export interface CourseItem {
   fullDescription: string;
   category: CourseCategory;
   modality: CourseModality;
-  /** Permite activar o desactivar el curso desde el archivo de datos sin borrar el registro */
-  active: boolean;
-  /** Estado de inscripción: nunca inventar apertura sin confirmación institucional */
-  enrollmentStatus: EnrollmentStatus;
-  /** Completar solo cuando la institución confirme estos datos */
+  /**
+   * Estado editorial estricto:
+   * - 'vigente_confirmado': se muestra en la página pública.
+   * - 'historico_pendiente': permanece en el archivo editable como referencia histórica o pendiente de confirmación.
+   */
+  status: CourseStatus;
+  /** Completar únicamente cuando la institución confirme estos datos */
   duration?: string;
   schedule?: string;
   requirements?: string;
   certificationNote?: string;
-  /** Marca si corresponde al listado histórico de referencia del Gobierno de Santa Fe */
-  isHistoricalReference: boolean;
   image: string;
   imageAlt: string;
   isIllustrativeImage: boolean;
+}
+
+export interface TrainingAreaInfo {
+  category: CourseCategory;
+  summary: string;
+  image: string;
+  imageAlt: string;
 }
 
 export interface InstitutionPillar {
@@ -48,6 +52,10 @@ export interface InstitutionData {
   locality: string;
   province: string;
   country: string;
+  institutionType: string;
+  referenceModality: string;
+  targetAudience: string;
+  cue: string;
   dependency: string;
   logoPath: string;
   logoAlt: string;
@@ -56,15 +64,12 @@ export interface InstitutionData {
     title: string;
     subtitle: string;
     primaryCtaLabel: string;
-    secondaryCtaLabel: string;
     image: string;
     imageAlt: string;
-    imageNote: string;
   };
   about: {
     kicker: string;
     title: string;
-    lead: string;
     paragraphs: string[];
     image: string;
     imageAlt: string;
@@ -75,7 +80,6 @@ export interface InstitutionData {
     kicker: string;
     title: string;
     description: string;
-    note: string;
     ctaLabel: string;
   };
 }
@@ -85,25 +89,25 @@ export interface HistoryMilestone {
   year: string;
   title: string;
   description: string;
-  /** Marcar en false una vez validada institucionalmente la fecha y reseña */
+  /** Marcar en false una vez verificada la fuente institucional */
   pendingValidation?: boolean;
 }
 
 export interface HistoryData {
   kicker: string;
   title: string;
+  subtitle: string;
   paragraphs: string[];
-  validationNote?: string;
   milestones: HistoryMilestone[];
 }
 
 export type GalleryCategory =
-  | 'Talleres'
-  | 'Estudiantes'
-  | 'Docentes'
+  | 'Talleres y capacitaciones'
+  | 'Estudiantes y docentes'
   | 'Instalaciones'
   | 'Trabajos realizados'
-  | 'Eventos y certificados';
+  | 'Eventos institucionales'
+  | 'Entregas de certificados';
 
 export interface GalleryItem {
   id: string;
@@ -112,10 +116,42 @@ export interface GalleryItem {
   category: GalleryCategory;
   image: string;
   imageAlt: string;
-  /** True cuando se cargue una fotografía real tomada en CECLA N.º 111 */
+  /** Cambiar a true únicamente al cargar fotografías reales tomadas en CECLA N.º 111 */
   isRealInstitutionalPhoto: boolean;
-  photoSourceLabel: string;
+  photoSourceLabel?: string;
   dateLabel?: string;
+}
+
+export interface AuthorityMember {
+  id: string;
+  name: string;
+  role: string;
+  area?: string;
+  /** Completar solo con fotografía real autorizada */
+  photo?: string;
+  photoAlt?: string;
+  confirmed: boolean;
+}
+
+export interface AuthorityReference {
+  id: string;
+  name: string;
+  referenceNote: string;
+  periodLabel: string;
+  confirmedAsCurrent: false;
+}
+
+export interface AuthoritiesData {
+  sectionTitle: string;
+  confirmedMembers: AuthorityMember[];
+  historicalReferences: AuthorityReference[];
+}
+
+export interface SocialLinksData {
+  instagramUrl: string;
+  instagramHandle: string;
+  facebookUrl: string;
+  facebookLabel: string;
 }
 
 export interface OfficeHoursEntry {
@@ -130,23 +166,18 @@ export interface ContactData {
   sectionSubtitle: string;
   institutionName: string;
   address: string;
-  addressNote: string;
+  addressVerificationNote?: string;
   locality: string;
   phoneDisplay: string;
   phoneHref: string;
-  phoneSourceNote: string;
+  whatsappNumber: string;
   email: string;
   emailHref: string;
   googleMapsShareUrl: string;
   googleMapsEmbedUrl: string;
-  social: {
-    instagramUrl: string;
-    instagramHandle: string;
-    facebookUrl: string;
-    facebookLabel: string;
-  };
+  social: SocialLinksData;
   officeHours: {
-    statusNote: string;
+    statusNote?: string;
     entries: OfficeHoursEntry[];
   };
 }

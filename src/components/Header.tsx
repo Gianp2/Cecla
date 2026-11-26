@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, Menu, X } from 'lucide-react';
+import { ArrowRight, MapPin, Menu, Phone, X } from 'lucide-react';
+import { CONTACT_DATA } from '../data/contact';
 import { INSTITUTION_DATA } from '../data/institution';
+import { scrollToSection } from '../utils/navigation';
+import { PageContainer } from './PageContainer';
+import { FacebookIcon, InstagramIcon } from './SocialIcons';
 
 interface NavLinkItem {
   label: string;
@@ -13,7 +17,12 @@ const NAV_LINKS: NavLinkItem[] = [
   { label: 'Institución', href: '#institucion' },
   { label: 'Historia', href: '#historia' },
   { label: 'Cursos', href: '#cursos' },
-  { label: 'Galería', href: '#galeria' },
+];
+
+const MOBILE_NAV_LINKS: NavLinkItem[] = [
+  ...NAV_LINKS,
+  { label: 'Inscripciones', href: '#inscripciones' },
+  { label: 'Contacto', href: '#contacto' },
 ];
 
 export function Header() {
@@ -49,10 +58,12 @@ export function Header() {
   }, [isMobileOpen]);
 
   const handleNavClick = (href: string) => {
+    const wasDrawerOpen = isMobileOpen;
     setIsMobileOpen(false);
-    const target = document.querySelector(href);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
+    if (wasDrawerOpen) {
+      window.setTimeout(() => scrollToSection(href), 120);
+    } else {
+      scrollToSection(href);
     }
   };
 
@@ -65,7 +76,7 @@ export function Header() {
             : 'bg-white/72 border-slate-200/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]'
         }`}
       >
-        <div className="mx-auto flex h-12 sm:h-14 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
+        <PageContainer className="flex h-12 sm:h-14 items-center justify-between gap-6">
           {/* Zone 1: Compact Proportionate Logo & Institutional Name */}
           <a
             href="#inicio"
@@ -131,7 +142,7 @@ export function Header() {
               <Menu className="h-5 w-5 stroke-[1.75]" aria-hidden="true" />
             </button>
           </div>
-        </div>
+        </PageContainer>
       </header>
 
       {/* Mobile Drawer */}
@@ -158,38 +169,45 @@ export function Header() {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed top-0 right-0 bottom-0 flex w-[80%] max-w-xs flex-col bg-white/92 backdrop-blur-xl backdrop-saturate-150 shadow-xl border-l border-slate-200/80"
+              className="fixed top-0 right-0 bottom-0 flex w-[84%] max-w-xs flex-col bg-white/96 backdrop-blur-xl backdrop-saturate-150 shadow-2xl border-l border-slate-200/80"
             >
-              <div className="flex h-12 items-center justify-between border-b border-slate-200/80 px-4">
-                <div className="flex items-center gap-2">
+              {/* Drawer Header */}
+              <div className="flex h-14 items-center justify-between border-b border-slate-200/80 px-5 shrink-0">
+                <div className="flex items-center gap-2.5">
                   <img
                     src={INSTITUTION_DATA.logoPath}
                     alt={INSTITUTION_DATA.logoAlt}
-                    width={26}
-                    height={26}
-                    className="h-6.5 w-6.5 object-contain"
+                    width={28}
+                    height={28}
+                    className="h-7 w-7 object-contain"
                   />
-                  <span className="font-display text-sm font-bold text-[#0B2559]">
-                    {INSTITUTION_DATA.shortName}
-                  </span>
+                  <div>
+                    <span className="block font-display text-sm font-bold leading-tight text-[#0B2559]">
+                      {INSTITUTION_DATA.shortName}
+                    </span>
+                    <span className="block text-[11px] text-slate-500">
+                      {INSTITUTION_DATA.locality}, {INSTITUTION_DATA.province}
+                    </span>
+                  </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => setIsMobileOpen(false)}
                   aria-label="Cerrar menú"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-md text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
                 >
                   <X className="h-5 w-5" aria-hidden="true" />
                 </button>
               </div>
 
-              <nav
-                aria-label="Menú móvil"
-                className="flex-1 overflow-y-auto px-3 py-4"
-              >
-                <ul className="divide-y divide-slate-100">
-                  {[...NAV_LINKS, { label: 'Contacto', href: '#contacto' }].map(
-                    (item) => (
+              {/* Balanced Drawer Body: Spaced Sections + Direct Contact Info */}
+              <div className="flex flex-1 flex-col justify-between gap-6 overflow-y-auto px-5 py-6">
+                <nav aria-label="Menú móvil">
+                  <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#1D5FA6]">
+                    Secciones
+                  </p>
+                  <ul className="divide-y divide-slate-100">
+                    {MOBILE_NAV_LINKS.map((item, idx) => (
                       <li key={item.href}>
                         <a
                           href={item.href}
@@ -197,23 +215,83 @@ export function Header() {
                             e.preventDefault();
                             handleNavClick(item.href);
                           }}
-                          className="flex min-h-[46px] items-center justify-between px-2 py-2.5 text-sm font-medium text-slate-800 transition-colors hover:text-[#0B2559]"
+                          className="group flex min-h-[52px] items-center justify-between py-3 text-[15px] font-medium text-slate-800 transition-colors hover:text-[#0B2559]"
                         >
-                          <span>{item.label}</span>
+                          <span className="flex items-center gap-3">
+                            <span className="font-display text-xs font-semibold text-[#1D5FA6]/80 tabular-nums">
+                              {String(idx + 1).padStart(2, '0')}
+                            </span>
+                            <span>{item.label}</span>
+                          </span>
                           <ArrowRight
-                            className="h-4 w-4 text-slate-400"
+                            className="h-4 w-4 text-slate-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[#0B2559]"
                             aria-hidden="true"
                           />
                         </a>
                       </li>
-                    )
-                  )}
-                </ul>
-              </nav>
+                    ))}
+                  </ul>
+                </nav>
 
-              <div className="border-t border-slate-200/80 px-4 py-4 bg-slate-50/70">
-                <p className="text-xs text-slate-500">
-                  {INSTITUTION_DATA.fullName} · {INSTITUTION_DATA.locality}
+                {/* Institutional Quick Contact & Actions */}
+                <div className="space-y-4 border-t border-slate-200/80 pt-5">
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#1D5FA6]">
+                      Atención directa
+                    </p>
+                    <div className="mt-2.5 space-y-2 text-xs text-slate-600">
+                      <a
+                        href={CONTACT_DATA.phoneHref}
+                        className="flex items-center gap-2 font-medium text-slate-800 hover:text-[#0B2559] tabular-nums"
+                      >
+                        <Phone
+                          className="h-3.5 w-3.5 text-[#1D5FA6] shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>{CONTACT_DATA.phoneDisplay}</span>
+                      </a>
+                      <p className="flex items-start gap-2">
+                        <MapPin
+                          className="h-3.5 w-3.5 text-[#1D5FA6] shrink-0 mt-0.5"
+                          aria-hidden="true"
+                        />
+                        <span>
+                          {CONTACT_DATA.address}, {INSTITUTION_DATA.locality}
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <a
+                      href={CONTACT_DATA.social.instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Instagram de CECLA N.º 111"
+                      className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 text-xs font-semibold text-[#0B2559] transition-colors hover:border-[#0B2559]"
+                    >
+                      <InstagramIcon className="h-4 w-4" />
+                      <span>Instagram</span>
+                    </a>
+
+                    <a
+                      href={CONTACT_DATA.social.facebookUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Facebook de CECLA N.º 111"
+                      className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 text-xs font-semibold text-[#0B2559] transition-colors hover:border-[#0B2559]"
+                    >
+                      <FacebookIcon className="h-4 w-4" />
+                      <span>Facebook</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              {/* Institutional Signature Footer */}
+              <div className="border-t border-slate-200/80 bg-slate-50/80 px-5 py-3.5 shrink-0">
+                <p className="text-[11px] leading-snug text-slate-500 text-center">
+                  {INSTITUTION_DATA.fullName} · CUE {INSTITUTION_DATA.cue}
                 </p>
               </div>
             </motion.aside>

@@ -8,85 +8,78 @@ import type { GalleryCategory, GalleryItem } from '../types/institution';
 
 export const GALLERY_CATEGORIES: Array<'Todas' | GalleryCategory> = [
   'Todas',
-  'Talleres',
-  'Estudiantes',
-  'Docentes',
+  'Talleres y capacitaciones',
+  'Estudiantes y docentes',
   'Instalaciones',
   'Trabajos realizados',
-  'Eventos y certificados',
+  'Eventos institucionales',
+  'Entregas de certificados',
 ];
 
 /**
  * Archivo editable de la galería institucional.
- * Para incorporar fotografías reales de CECLA N.º 111:
- * 1. Guardar los archivos optimizados (WebP/AVIF/JPG) en /public/images/galeria/
- * 2. Reemplazar el campo `image` y cambiar `isRealInstitutionalPhoto: true`.
+ * Para actualizar con fotografías reales de CECLA N.º 111:
+ * reemplazar el campo `image`, actualizar `imageAlt` y marcar `isRealInstitutionalPhoto: true`.
  */
 export const GALLERY_DATA: GalleryItem[] = [
   {
     id: 'gal-talleres',
-    title: 'Talleres de formación en oficios',
+    title: 'Talleres y capacitaciones en oficios',
     description:
-      'Espacios equipados para la práctica técnica en tornería, soldadura y mecánica aplicada.',
-    category: 'Talleres',
+      'Entornos de práctica técnica orientados al manejo de herramientas y equipamiento específico.',
+    category: 'Talleres y capacitaciones',
     image: heroTallerImg,
-    imageAlt: 'Imagen ilustrativa de taller técnico de formación laboral con tornos y bancos',
+    imageAlt: 'Taller técnico de capacitación en oficios',
     isRealInstitutionalPhoto: false,
-    photoSourceLabel: 'Imagen ilustrativa · Lista para foto real del taller',
   },
   {
-    id: 'gal-docentes',
-    title: 'Acompañamiento docente en práctica',
+    id: 'gal-estudiantes-docentes',
+    title: 'Estudiantes y docentes en práctica',
     description:
-      'Instancias de orientación personalizada junto a instructores en la lectura de planos y uso de instrumental.',
-    category: 'Docentes',
+      'Instancias de acompañamiento docente y aprendizaje práctico junto a los grupos de cursado.',
+    category: 'Estudiantes y docentes',
     image: institucionPracticaImg,
-    imageAlt: 'Imagen ilustrativa de docente explicando planos e instrumentos de medición a estudiantes',
+    imageAlt: 'Instructor acompañando a estudiantes en prácticas de taller',
     isRealInstitutionalPhoto: false,
-    photoSourceLabel: 'Imagen ilustrativa · Lista para foto real de docentes',
-  },
-  {
-    id: 'gal-estudiantes',
-    title: 'Prácticas de informática y gestión',
-    description:
-      'Estudiantes desarrollando competencias digitales, administración y herramientas de comunicación.',
-    category: 'Estudiantes',
-    image: informaticaImg,
-    imageAlt: 'Imagen ilustrativa de estudiantes adultos en sala de computación',
-    isRealInstitutionalPhoto: false,
-    photoSourceLabel: 'Imagen ilustrativa · Lista para foto real de estudiantes',
   },
   {
     id: 'gal-instalaciones',
-    title: 'Áreas de cocina y gastronomía',
+    title: 'Instalaciones y aulas equipadas',
     description:
-      'Mesadas de trabajo, equipamiento culinario y organización higiénica para las prácticas gastronómicas.',
+      'Espacios formativos acondicionados para el desarrollo de las diferentes especialidades.',
     category: 'Instalaciones',
     image: gastronomiaImg,
-    imageAlt: 'Imagen ilustrativa de aula taller gastronómica equipada con mesadas de acero',
+    imageAlt: 'Aula taller equipada para prácticas formativas',
     isRealInstitutionalPhoto: false,
-    photoSourceLabel: 'Imagen ilustrativa · Lista para foto real de instalaciones',
   },
   {
     id: 'gal-trabajos',
-    title: 'Tableros y montajes realizados',
+    title: 'Trabajos realizados en taller',
     description:
-      'Muestras prácticas de circuitos eléctricos domiciliarios y tendidos sanitarios ejecutados en clase.',
+      'Montajes, prácticas y producciones desarrolladas por quienes participan de cada trayecto.',
     category: 'Trabajos realizados',
     image: instalacionesImg,
-    imageAlt: 'Imagen ilustrativa de tablero de instalaciones eléctricas y sanitarias realizadas en taller',
+    imageAlt: 'Tablero de prácticas e instalaciones técnicas realizadas en taller',
     isRealInstitutionalPhoto: false,
-    photoSourceLabel: 'Imagen ilustrativa · Lista para foto real de trabajos',
   },
   {
     id: 'gal-eventos',
-    title: 'Cierres de ciclo y entregas de certificados',
+    title: 'Eventos institucionales y muestras',
     description:
-      'Espacio preparado para documentar actos de fin de año, muestras anuales y entregas de certificados de CECLA N.º 111.',
-    category: 'Eventos y certificados',
-    image: metalmecanicaImg,
-    imageAlt: 'Imagen ilustrativa de estación de trabajo y piezas terminadas en taller técnico',
+      'Jornadas abiertas, encuentros educativos y actividades junto a la comunidad de Las Parejas.',
+    category: 'Eventos institucionales',
+    image: informaticaImg,
+    imageAlt: 'Sala de informática durante actividad formativa',
     isRealInstitutionalPhoto: false,
-    photoSourceLabel: 'Espacio preparado · Incorporar fotos reales de actos y certificados',
+  },
+  {
+    id: 'gal-certificados',
+    title: 'Entregas de certificados',
+    description:
+      'Cierres de ciclo lectivo y reconocimiento al esfuerzo de quienes finalizan su capacitación.',
+    category: 'Entregas de certificados',
+    image: metalmecanicaImg,
+    imageAlt: 'Estación de trabajo y equipamiento de taller técnico',
+    isRealInstitutionalPhoto: false,
   },
 ];

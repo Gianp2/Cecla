@@ -1,6 +1,8 @@
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { CONTACT_DATA } from '../data/contact';
 import { INSTITUTION_DATA } from '../data/institution';
+import { scrollToSection } from '../utils/navigation';
+import { PageContainer } from './PageContainer';
 import { FacebookIcon, InstagramIcon } from './SocialIcons';
 
 const QUICK_LINKS = [
@@ -8,7 +10,6 @@ const QUICK_LINKS = [
   { label: 'Institución', href: '#institucion' },
   { label: 'Nuestra historia', href: '#historia' },
   { label: 'Cursos', href: '#cursos' },
-  { label: 'Galería', href: '#galeria' },
   { label: 'Contacto', href: '#contacto' },
 ];
 
@@ -17,7 +18,7 @@ export function Footer() {
 
   return (
     <footer className="bg-slate-950 text-slate-300">
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
+      <PageContainer className="py-[var(--section-py-compact)]">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
           {/* Brand Summary */}
           <div className="md:col-span-5 space-y-3">
@@ -63,7 +64,11 @@ export function Footer() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="text-slate-400 transition-colors hover:text-white"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      scrollToSection(link.href);
+                    }}
+                    className="inline-block py-0.5 text-slate-400 transition-colors hover:text-white"
                   >
                     {link.label}
                   </a>
@@ -117,7 +122,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-9 border-t border-slate-800 pt-6 text-center">
+        <div className="mt-9 border-t border-slate-800 pt-6 pb-14 sm:pb-4 text-center">
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs sm:text-sm">
             <a
               href={CONTACT_DATA.social.instagramUrl}
@@ -164,7 +169,7 @@ export function Footer() {
             </p>
           </div>
         </div>
-      </div>
+      </PageContainer>
     </footer>
   );
 }

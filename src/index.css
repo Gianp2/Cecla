@@ -9,11 +9,41 @@
   --color-cecla-sky: #e8eff8;
 }
 
+:root {
+  /* Uniform institutional section spacing & container tokens */
+  --section-max-width: 80rem;
+  --section-px: 1rem;
+  --section-py: 3.5rem;
+  --section-py-compact: 2.75rem;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --section-px: 1.5rem;
+    --section-py: 4.25rem;
+    --section-py-compact: 3.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --section-px: 2rem;
+    --section-py: 5rem;
+    --section-py-compact: 4rem;
+  }
+}
+
 @layer base {
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    scroll-padding-top: 4rem;
+    scroll-padding-top: 3rem;
+  }
+
+  @media (min-width: 640px) {
+    html {
+      scroll-padding-top: 3.5rem;
+    }
   }
 
   h1,
