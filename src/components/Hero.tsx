@@ -12,7 +12,7 @@ export function Hero() {
   return (
     <section
       id="inicio"
-      className="relative isolate flex h-[calc(100svh-3rem)] min-h-[450px] max-h-[780px] sm:h-[calc(100svh-3.5rem)] sm:max-h-[820px] flex-col justify-end overflow-hidden bg-[#081A3E] text-white"
+      className="relative isolate flex min-h-[420px] h-[calc(100dvh-4rem)] sm:h-[calc(100svh-4.5rem)] sm:min-h-[520px] sm:max-h-[840px] flex-col justify-end overflow-hidden bg-[#081A3E] text-white"
     >
       {/* Protagonist Institutional Photography with Soft Dark-Blue Overlay */}
       <motion.div
@@ -22,25 +22,26 @@ export function Hero() {
         className="absolute inset-0 -z-10"
       >
         <SafeImage
+          key={hero.image}
           src={hero.image}
           alt={hero.imageAlt}
           priority
-          className="h-full w-full object-cover object-center"
+          className="h-full w-full object-cover object-[54%_40%] sm:object-[center_38%]"
           containerClassName="h-full w-full bg-[#0B2559]"
         />
         {/* Measured Soft Navy Scrim */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#040E24]/95 via-[#07183B]/70 to-[#081C44]/20"
+          className="absolute inset-0 bg-gradient-to-t from-[#040E24]/92 via-[#07183B]/55 to-transparent"
         />
         <div
           aria-hidden="true"
-          className="hidden sm:block absolute inset-0 bg-gradient-to-r from-[#040E24]/85 via-[#07183B]/45 to-transparent"
+          className="hidden sm:block absolute inset-0 bg-gradient-to-r from-[#040E24]/80 via-[#07183B]/35 to-transparent"
         />
       </motion.div>
 
       {/* Clean Minimalist Editorial Content */}
-      <PageContainer className="pb-[var(--section-py-compact)]">
+      <PageContainer className="pb-[max(2.5rem,env(safe-area-inset-bottom))] sm:pb-[var(--section-py-compact)]">
         <div className="max-w-xl lg:max-w-2xl [text-shadow:0_1px_14px_rgba(4,14,36,0.55)]">
           <motion.p
             initial={{ opacity: 0, y: 10 }}

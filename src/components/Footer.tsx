@@ -18,17 +18,17 @@ export function Footer() {
 
   return (
     <footer className="bg-slate-950 text-slate-300">
-      <PageContainer className="py-[var(--section-py-compact)]">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
+      <PageContainer className="flex min-h-[calc(100dvh-4rem)] flex-col justify-between gap-6 pt-7 pb-12 sm:pt-9 md:min-h-0 md:pt-10 md:pb-6">
+        <div className="grid flex-1 grid-cols-1 content-evenly gap-6 sm:gap-7 md:flex-initial md:grid-cols-12 md:content-normal">
           {/* Brand Summary */}
           <div className="md:col-span-5 space-y-3">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-white p-1 shrink-0">
+            <div className="flex items-center gap-3.5">
+              <div className="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-xl bg-white p-1.5 shrink-0">
                 <img
                   src={INSTITUTION_DATA.logoPath}
                   alt={INSTITUTION_DATA.logoAlt}
-                  width={36}
-                  height={36}
+                  width={48}
+                  height={48}
                   loading="lazy"
                   className="h-full w-full object-contain"
                 />
@@ -54,12 +54,12 @@ export function Footer() {
             </p>
           </div>
 
-          {/* Quick Links */}
+          {/* Quick Links (compact wrapped layout on mobile, vertical column on desktop) */}
           <div className="md:col-span-3">
             <h3 className="font-display text-sm font-semibold text-white">
               Enlaces rápidos
             </h3>
-            <ul className="mt-3 space-y-2 text-xs sm:text-sm">
+            <ul className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1.5 text-xs sm:text-sm md:mt-3 md:block md:space-y-2">
               {QUICK_LINKS.map((link) => (
                 <li key={link.href}>
                   <a
@@ -78,7 +78,7 @@ export function Footer() {
           </div>
 
           {/* Contact & Location */}
-          <div className="md:col-span-4 space-y-3">
+          <div className="md:col-span-4 space-y-2.5 md:space-y-3">
             <h3 className="font-display text-sm font-semibold text-white">
               Contacto y ubicación
             </h3>
@@ -122,7 +122,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-9 border-t border-slate-800 pt-6 pb-14 sm:pb-4 text-center">
+        <div className="shrink-0 border-t border-slate-800 pt-5 text-center">
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs sm:text-sm">
             <a
               href={CONTACT_DATA.social.instagramUrl}
@@ -159,14 +159,22 @@ export function Footer() {
             </a>
           </div>
 
-          <div className="mt-4 space-y-1 text-xs text-slate-500">
+          <div className="mt-3.5 space-y-1.5 text-xs text-slate-500">
             <p className="tabular-nums">
               © {currentYear} {INSTITUTION_DATA.shortName} —{' '}
               {INSTITUTION_DATA.fullName}.
             </p>
-            <p>
-              {INSTITUTION_DATA.locality}, {INSTITUTION_DATA.province}.
-            </p>
+            <div>
+              <a
+                href="https://www.instagram.com/gian_pasquinelli"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Desarrollado por G. Pasquinelli — Instagram"
+                className="inline-flex items-center justify-center py-0.5 text-xs font-medium text-slate-400 transition-colors hover:text-white whitespace-nowrap"
+              >
+                <span>Desarrollado por G. Pasquinelli</span>
+              </a>
+            </div>
           </div>
         </div>
       </PageContainer>

@@ -23,6 +23,10 @@ export interface CourseItem {
    * - 'historico_pendiente': permanece en el archivo editable como referencia histórica o pendiente de confirmación.
    */
   status: CourseStatus;
+  professionalFamily?: string;
+  instructor?: string;
+  development?: string;
+  shift?: string;
   /** Completar únicamente cuando la institución confirme estos datos */
   duration?: string;
   schedule?: string;
@@ -75,12 +79,6 @@ export interface InstitutionData {
     imageAlt: string;
     imageCaption: string;
     pillars: InstitutionPillar[];
-  };
-  enrollmentSection: {
-    kicker: string;
-    title: string;
-    description: string;
-    ctaLabel: string;
   };
 }
 

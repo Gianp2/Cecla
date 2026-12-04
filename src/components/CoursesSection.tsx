@@ -1,5 +1,10 @@
 import { useMemo, useRef, useState } from 'react';
-import { motion, useInView } from 'motion/react';
+import {
+  AnimatePresence,
+  motion,
+  useInView,
+  useReducedMotion,
+} from 'motion/react';
 import { ArrowRight, ChevronDown, Search, X } from 'lucide-react';
 import {
   CONTACT_DATA,
@@ -19,10 +24,6 @@ import { PageContainer } from './PageContainer';
 import { SafeImage } from './SafeImage';
 import { WhatsAppIcon } from './SocialIcons';
 
-interface CoursesSectionProps {
-  onInquireCourse: (courseName: string) => void;
-}
-
 interface CourseCardProps {
   course: CourseItem;
   index: number;
@@ -30,15 +31,29 @@ interface CourseCardProps {
 }
 
 function CourseCard({ course, index, onSelectCourse }: CourseCardProps) {
+  const cardRef = useRef<HTMLElement>(null);
+  const isInView = useInView(cardRef, { once: true, amount: 'some' });
+  const shouldReduceMotion = useReducedMotion();
   const whatsappHref = buildWhatsAppCourseUrl(course.name);
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
+      ref={cardRef}
+      initial={
+        shouldReduceMotion
+          ? { opacity: 0 }
+          : { opacity: 0, y: 18, scale: 0.975 }
+      }
+      animate={
+        isInView
+          ? { opacity: 1, y: 0, scale: 1 }
+          : shouldReduceMotion
+            ? { opacity: 0 }
+            : { opacity: 0, y: 18, scale: 0.975 }
+      }
       transition={{
-        duration: 0.28,
-        delay: Math.min((index % 6) * 0.03, 0.15),
+        duration: shouldReduceMotion ? 0.2 : 0.42,
+        delay: shouldReduceMotion ? 0 : Math.min((index % 6) * 0.055, 0.28),
         ease: INSTITUTIONAL_EASE,
       }}
       className="group flex flex-col justify-between rounded-xl border border-slate-200/90 bg-white p-4 sm:p-5 transition-all duration-200 hover:border-[#1D5FA6]/45 hover:shadow-[0_10px_24px_-14px_rgba(11,37,89,0.16)]"
@@ -48,7 +63,6 @@ function CourseCard({ course, index, onSelectCourse }: CourseCardProps) {
           <span className="font-semibold text-[#1D5FA6] truncate">
             {course.category}
           </span>
-          <span className="shrink-0">{course.modality}</span>
         </div>
 
         <h4 className="mt-1.5 font-display text-[15px] sm:text-base font-bold tracking-tight text-slate-900 leading-snug">
@@ -59,34 +73,94 @@ function CourseCard({ course, index, onSelectCourse }: CourseCardProps) {
           {course.shortDescription}
         </p>
 
-        {(course.duration || course.schedule || course.requirements) && (
-          <dl className="mt-3 space-y-1 border-t border-slate-100 pt-2.5 text-[11px] text-slate-600">
+        {/* Complete Structured Course Metadata Block */}
+        <dl className="mt-3.5 rounded-lg border border-slate-200/75 bg-slate-50/75 p-2.5 text-[11px] space-y-2">
+          <div className="border-b border-slate-200/70 pb-1.5">
+            <dt className="text-[10px] font-semibold uppercase tracking-[0.06em] text-slate-400">
+              {course.professionalFamily
+                ? 'Familia profesional'
+                : 'Área formativa'}
+            </dt>
+            <dd className="mt-0.5 font-medium text-slate-800 leading-snug">
+              {course.professionalFamily || course.category}
+            </dd>
+          </div>
+
+          <div className="border-b border-slate-200/70 pb-1.5">
+            <dt className="text-[10px] font-semibold uppercase tracking-[0.06em] text-slate-400">
+              Docente
+            </dt>
+            <dd className="mt-0.5 font-semibold text-slate-900">
+              {course.instructor || 'A confirmar'}
+            </dd>
+          </div>
+
+          <div className="grid grid-cols-2 gap-x-3 gap-y-2">
             {course.duration && (
-              <div className="flex items-baseline justify-between gap-2">
-                <dt className="text-slate-500">Duración</dt>
-                <dd className="font-medium text-slate-800 text-right">
+              <div>
+                <dt className="text-[10px] font-semibold uppercase tracking-[0.06em] text-slate-400">
+                  Carga horaria
+                </dt>
+                <dd className="mt-0.5 font-semibold text-slate-900 tabular-nums">
                   {course.duration}
                 </dd>
               </div>
             )}
-            {course.schedule && (
-              <div className="flex items-baseline justify-between gap-2">
-                <dt className="text-slate-500">Horarios</dt>
-                <dd className="font-medium text-slate-800 text-right">
-                  {course.schedule}
+
+            {course.development && (
+              <div>
+                <dt className="text-[10px] font-semibold uppercase tracking-[0.06em] text-slate-400">
+                  Desarrollo
+                </dt>
+                <dd className="mt-0.5 font-semibold text-slate-900">
+                  {course.development}
                 </dd>
               </div>
             )}
-            {course.requirements && (
-              <div className="flex items-baseline justify-between gap-2">
-                <dt className="text-slate-500">Requisitos</dt>
-                <dd className="font-medium text-slate-800 text-right">
-                  {course.requirements}
+
+            {course.shift && (
+              <div>
+                <dt className="text-[10px] font-semibold uppercase tracking-[0.06em] text-slate-400">
+                  Turno
+                </dt>
+                <dd className="mt-0.5 font-semibold text-slate-900">
+                  {course.shift}
                 </dd>
               </div>
             )}
-          </dl>
-        )}
+
+            <div>
+              <dt className="text-[10px] font-semibold uppercase tracking-[0.06em] text-slate-400">
+                Modalidad
+              </dt>
+              <dd className="mt-0.5 font-semibold text-slate-900">
+                {course.modality}
+              </dd>
+            </div>
+          </div>
+
+          {course.schedule && (
+            <div className="border-t border-slate-200/70 pt-1.5">
+              <dt className="text-[10px] font-semibold uppercase tracking-[0.06em] text-slate-400">
+                Horarios
+              </dt>
+              <dd className="mt-0.5 font-medium text-slate-800">
+                {course.schedule}
+              </dd>
+            </div>
+          )}
+
+          {course.requirements && (
+            <div className="border-t border-slate-200/70 pt-1.5">
+              <dt className="text-[10px] font-semibold uppercase tracking-[0.06em] text-slate-400">
+                Requisitos
+              </dt>
+              <dd className="mt-0.5 font-medium text-slate-800">
+                {course.requirements}
+              </dd>
+            </div>
+          )}
+        </dl>
       </div>
 
       {/* Compact Action Row */}
@@ -118,7 +192,7 @@ function CourseCard({ course, index, onSelectCourse }: CourseCardProps) {
   );
 }
 
-export function CoursesSection({ onInquireCourse }: CoursesSectionProps) {
+export function CoursesSection() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<
     'Todas' | CourseCategory
@@ -129,6 +203,7 @@ export function CoursesSection({ onInquireCourse }: CoursesSectionProps) {
   const [selectedCourse, setSelectedCourse] = useState<CourseItem | null>(null);
   const catalogRef = useRef<HTMLDivElement>(null);
   const isCatalogInView = useInView(catalogRef, { once: true, amount: 'some' });
+  const shouldReduceMotion = useReducedMotion();
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
   const isFiltering = selectedCategory !== 'Todas' || normalizedQuery !== '';
@@ -151,7 +226,10 @@ export function CoursesSection({ onInquireCourse }: CoursesSectionProps) {
         course.name.toLowerCase().includes(normalizedQuery) ||
         course.shortDescription.toLowerCase().includes(normalizedQuery) ||
         course.fullDescription.toLowerCase().includes(normalizedQuery) ||
-        course.category.toLowerCase().includes(normalizedQuery);
+        course.category.toLowerCase().includes(normalizedQuery) ||
+        (course.professionalFamily?.toLowerCase().includes(normalizedQuery) ??
+          false) ||
+        (course.instructor?.toLowerCase().includes(normalizedQuery) ?? false);
       return matchesCategory && matchesSearch;
     });
   }, [selectedCategory, normalizedQuery]);
@@ -468,24 +546,42 @@ export function CoursesSection({ onInquireCourse }: CoursesSectionProps) {
                       </button>
                     )}
 
-                    {/* Expanded Course Cards */}
-                    {isExpanded && (
-                      <div
-                        id={`area-panel-${areaNumber}`}
-                        className="pb-6 pt-1"
-                      >
-                        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 sm:gap-4">
-                          {courses.map((course, idx) => (
-                            <CourseCard
-                              key={course.id}
-                              course={course}
-                              index={idx}
-                              onSelectCourse={setSelectedCourse}
-                            />
-                          ))}
-                        </div>
-                      </div>
-                    )}
+                    {/* Expanded Course Cards with Smooth Panel & Staggered Scroll-Aware Reveals */}
+                    <AnimatePresence initial={false}>
+                      {isExpanded && (
+                        <motion.div
+                          key={`panel-${area.category}`}
+                          id={`area-panel-${areaNumber}`}
+                          initial={
+                            shouldReduceMotion
+                              ? { opacity: 0 }
+                              : { opacity: 0, y: -6 }
+                          }
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={
+                            shouldReduceMotion
+                              ? { opacity: 0 }
+                              : { opacity: 0, y: -6 }
+                          }
+                          transition={{
+                            duration: 0.24,
+                            ease: INSTITUTIONAL_EASE,
+                          }}
+                          className="pb-6 pt-1"
+                        >
+                          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 sm:gap-4">
+                            {courses.map((course, idx) => (
+                              <CourseCard
+                                key={`${selectedCategory}-${normalizedQuery}-${course.id}`}
+                                course={course}
+                                index={idx}
+                                onSelectCourse={setSelectedCourse}
+                              />
+                            ))}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </section>
                 );
               })}
@@ -497,7 +593,6 @@ export function CoursesSection({ onInquireCourse }: CoursesSectionProps) {
       <CourseModal
         course={selectedCourse}
         onClose={() => setSelectedCourse(null)}
-        onInquireCourse={onInquireCourse}
       />
     </section>
   );

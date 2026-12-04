@@ -16,7 +16,7 @@ export const CONTACT_DATA: ContactData = {
   sectionKicker: 'Contacto y ubicación',
   sectionTitle: 'Estamos para ayudarte',
   sectionSubtitle:
-    'Comunicate con CECLA N.º 111 para consultar por capacitaciones, requisitos de ingreso o atención presencial.',
+    'Acercate a nuestra sede o comunicate por los canales oficiales para atención administrativa, consultas y seguimiento.',
   institutionName: 'CECLA N.º 111',
   address: 'Cortada 17 Bis 615',
   locality: 'Las Parejas, Santa Fe, Argentina',

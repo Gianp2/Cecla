@@ -40,7 +40,7 @@ export const HISTORY_DATA: HistoryData = {
       year: '2010',
       title: 'Una nueva etapa',
       description:
-        'Se habilita el edificio compartido con la Escuela Especial N.º 2078, fortaleciendo los espacios de formación.',
+        'Se habilita el nuevo edificio institucional en Las Parejas, fortaleciendo los espacios de formación y práctica en taller.',
       pendingValidation: true,
     },
     {

@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import {
   ArrowUpRight,
   Clock,
@@ -6,49 +5,18 @@ import {
   MapPin,
   Navigation,
   Phone,
-  X,
 } from 'lucide-react';
 import { CONTACT_DATA, buildWhatsAppUrl } from '../data/contact';
 import { Reveal } from './MotionConfigWrapper';
 import { PageContainer } from './PageContainer';
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from './SocialIcons';
 
-interface ContactSectionProps {
-  prefillRequest: {
-    subject: string;
-    message: string;
-    nonce: number;
-  } | null;
-}
-
-export function ContactSection({ prefillRequest }: ContactSectionProps) {
-  const [activeInquiry, setActiveInquiry] = useState<{
-    subject: string;
-    message: string;
-  } | null>(null);
-
-  useEffect(() => {
-    if (!prefillRequest) return;
-    setActiveInquiry({
-      subject: prefillRequest.subject,
-      message: prefillRequest.message,
-    });
-  }, [prefillRequest]);
-
-  const activeMailtoUrl = activeInquiry
-    ? `mailto:${CONTACT_DATA.email}?subject=${encodeURIComponent(
-        activeInquiry.subject
-      )}&body=${encodeURIComponent(activeInquiry.message)}`
-    : CONTACT_DATA.emailHref;
-
-  const activeWhatsAppUrl = activeInquiry
-    ? buildWhatsAppUrl(activeInquiry.message)
-    : buildWhatsAppUrl();
+export function ContactSection() {
 
   return (
     <section
       id="contacto"
-      className="bg-white py-[var(--section-py)] border-b border-slate-200/70"
+      className="bg-slate-50/70 py-[var(--section-py)] border-b border-slate-200/70"
     >
       <PageContainer>
         <Reveal className="max-w-2xl">
@@ -63,69 +31,12 @@ export function ContactSection({ prefillRequest }: ContactSectionProps) {
           </p>
         </Reveal>
 
-        {/* Contextual Inquiry Shortcut (shown when coming from a course or enrollment button) */}
-        {activeInquiry && (
-          <div
-            role="status"
-            className="mt-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 rounded-2xl border border-[#0B2559]/20 bg-slate-50 px-4 py-4 sm:px-5"
-          >
-            <div className="min-w-0">
-              <div className="flex items-start justify-between gap-2">
-                <p className="font-display text-sm sm:text-base font-semibold text-[#0B2559]">
-                  {activeInquiry.subject}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setActiveInquiry(null)}
-                  aria-label="Cerrar aviso de consulta"
-                  className="inline-flex lg:hidden h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-200/70 hover:text-slate-800"
-                >
-                  <X className="h-4 w-4" aria-hidden="true" />
-                </button>
-              </div>
-              <p className="mt-1 text-xs sm:text-sm text-slate-600">
-                Podés enviar tu consulta directamente por WhatsApp, correo
-                electrónico o llamar al {CONTACT_DATA.phoneDisplay}.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-center lg:justify-end gap-2 shrink-0">
-              <a
-                href={activeWhatsAppUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-[#12733B] px-3.5 text-xs font-semibold text-white transition-colors hover:bg-[#0D5B2E] whitespace-nowrap"
-              >
-                <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" />
-                <span>Escribir por WhatsApp</span>
-              </a>
-
-              <a
-                href={activeMailtoUrl}
-                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-[#0B2559] px-3.5 text-xs font-semibold text-white transition-colors hover:bg-[#163B82] whitespace-nowrap"
-              >
-                <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>Escribir por correo</span>
-              </a>
-
-              <button
-                type="button"
-                onClick={() => setActiveInquiry(null)}
-                aria-label="Cerrar aviso de consulta"
-                className="hidden lg:inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-200/70 hover:text-slate-800"
-              >
-                <X className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
-          </div>
-        )}
-
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
           {/* Unified Institutional Contact Directory */}
           <Reveal className="lg:col-span-5 flex flex-col justify-center">
             <dl className="divide-y divide-slate-200/80 border-y border-slate-200/80 text-sm">
               <div className="flex items-start gap-3.5 py-4">
-                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-[#0B2559]">
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200/80 bg-white text-[#0B2559]">
                   <Phone className="h-4 w-4 stroke-[1.8]" aria-hidden="true" />
                 </span>
                 <div>
@@ -156,7 +67,7 @@ export function ContactSection({ prefillRequest }: ContactSectionProps) {
               </div>
 
               <div className="flex items-start gap-3.5 py-4">
-                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-[#0B2559]">
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200/80 bg-white text-[#0B2559]">
                   <Mail className="h-4 w-4 stroke-[1.8]" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
@@ -175,7 +86,7 @@ export function ContactSection({ prefillRequest }: ContactSectionProps) {
               </div>
 
               <div className="flex items-start gap-3.5 py-4">
-                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-[#0B2559]">
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200/80 bg-white text-[#0B2559]">
                   <MapPin className="h-4 w-4 stroke-[1.8]" aria-hidden="true" />
                 </span>
                 <div>
@@ -192,7 +103,7 @@ export function ContactSection({ prefillRequest }: ContactSectionProps) {
                 (entry) => entry.confirmed
               ) && (
                 <div className="flex items-start gap-3.5 py-4">
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-[#0B2559]">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200/80 bg-white text-[#0B2559]">
                     <Clock className="h-4 w-4 stroke-[1.8]" aria-hidden="true" />
                   </span>
                   <div>
