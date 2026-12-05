@@ -26,7 +26,7 @@ export function Hero() {
           src={hero.image}
           alt={hero.imageAlt}
           priority
-          className="h-full w-full object-cover object-[54%_40%] sm:object-[center_38%]"
+          className="h-full w-full object-cover object-[54%_40%] sm:object-[center_62%]"
           containerClassName="h-full w-full bg-[#0B2559]"
         />
         {/* Measured Soft Navy Scrim */}
